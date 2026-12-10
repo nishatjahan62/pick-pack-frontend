@@ -4,7 +4,7 @@
 import { useSwiperSlide, Swiper, SwiperSlide } from 'swiper/react'
 import { Autoplay, EffectCoverflow } from 'swiper/modules'
 import { useReducedMotion } from 'framer-motion'
-import { FiStar, FiQuote } from 'react-icons/fi'
+import { FiStar, FiMessageSquare } from 'react-icons/fi'
 
 import 'swiper/css'
 import 'swiper/css/effect-coverflow'
@@ -106,7 +106,7 @@ const TestimonialCard = ({ testimonial }) => {
 
       {/* Quote Icon */}
       <div className="mb-4">
-        <FiQuote
+        <FiMessageSquare
           size={28}
           className={
             isActive
