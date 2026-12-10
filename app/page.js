@@ -13,8 +13,8 @@ export default function Home() {
   
       <Hero />
        <Features />
+     <HowItWorks />
        <Stats/>
-         <HowItWorks />
          <Testimonials />
             <CTA />
     

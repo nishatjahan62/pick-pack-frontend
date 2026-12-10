@@ -2,12 +2,15 @@
 'use client'
 
 import { useEffect, useState, useRef } from 'react'
-import Image from 'next/image'
 import {
   FiPackage,
   FiShoppingCart,
   FiGrid,
   FiActivity,
+  FiBox,
+  FiLayers,
+  FiArrowUpRight,
+  FiCheckCircle,
 } from 'react-icons/fi'
 import { motion, useReducedMotion } from 'framer-motion'
 
@@ -42,8 +45,9 @@ function CountUp({ target, active, shouldReduceMotion }) {
     if (!active || shouldReduceMotion) return
 
     let startTime = null
-    const duration = 1600
     let animationFrame
+
+    const duration = 1600
 
     const animate = (timestamp) => {
       if (!startTime) startTime = timestamp
@@ -106,34 +110,31 @@ export default function Stats() {
     >
       <div className="mx-auto max-w-7xl">
 
-        {/* Main Layout */}
-        <div className="grid items-stretch gap-10 lg:grid-cols-2 lg:gap-12">
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
 
-          {/* Left: Content + Statistics */}
+          {/* LEFT: Heading and Statistics */}
           <div className="flex flex-col">
 
-            {/* Heading */}
-            <div className="mb-5">
-              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#D9E1D9] bg-white px-4 py-2 text-xs font-bold tracking-widest text-[#237A50] dark:border-[#39483E] dark:bg-[#222D26] dark:text-[#75C99A]">
+            <div className="mb-7">
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#D9E1D9] bg-white px-4 py-2 text-xs font-bold tracking-widest text-[#237A50] dark:border-[#39483E] dark:bg-[#222D26] dark:text-[#75C99A]">
                 <FiActivity size={14} />
                 PLATFORM OVERVIEW
               </div>
 
-              <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#17251D] dark:text-[#F1F5F0] sm:text-4xl">
+              <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#17251D] dark:text-[#F1F5F0] sm:text-4xl lg:text-5xl">
                 Your inventory,
                 <span className="block text-[#237A50] dark:text-[#75C99A]">
                   at a glance.
                 </span>
               </h2>
 
-              <p className="mt-3 max-w-md text-sm leading-6 text-[#59675D] dark:text-[#B5C1B7] sm:text-base">
+              <p className="mt-4 max-w-md text-sm leading-7 text-[#59675D] dark:text-[#B5C1B7] sm:text-base">
                 Get a clear overview of your products, orders, and
                 categories. Everything important, all in one place.
               </p>
             </div>
 
-            {/* Compact Statistics Cards */}
-            <div className="flex flex-1 flex-col justify-between gap-3">
+            <div className="flex flex-col gap-4">
 
               {statsConfig.map((item, index) => {
                 const Icon = item.icon
@@ -145,7 +146,7 @@ export default function Stats() {
                     initial={
                       shouldReduceMotion
                         ? false
-                        : { opacity: 0, x: -18 }
+                        : { opacity: 0, x: -20 }
                     }
                     animate={
                       isVisible && !shouldReduceMotion
@@ -156,28 +157,26 @@ export default function Stats() {
                       duration: 0.45,
                       delay: index * 0.12,
                     }}
-                    className={`flex min-h-[68px] items-center justify-between rounded-2xl border px-4 py-3 shadow-sm transition-all duration-300 hover:-translate-y-0.5 sm:px-5 ${
+                    className={`flex min-h-[82px] items-center justify-between rounded-2xl border px-5 py-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md ${
                       isYellow
-                        ? 'border-[#E9DDAF] bg-gradient-to-r from-[#FFFDF4] via-[#FFF9E8] to-[#F8EECF] dark:border-[#665A35] dark:from-[#332F22] dark:via-[#302C20] dark:to-[#292719]'
-                        : 'border-[#CFE2D3] bg-gradient-to-r from-[#F8FFF9] via-[#EFF8F0] to-[#DDEFE1] dark:border-[#3C5A46] dark:from-[#25352A] dark:via-[#223128] dark:to-[#1D2B23]'
+                        ? 'border-[#E9DDAF] bg-[#FFF9E8] dark:border-[#665A35] dark:bg-[#302C20]'
+                        : 'border-[#CFE2D3] bg-[#EAF5EC] dark:border-[#3C5A46] dark:bg-[#223128]'
                     }`}
                   >
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-4">
 
-                      {/* Icon */}
                       <div
-                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
+                        className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${
                           isYellow
                             ? 'bg-[#EABF45]/20 text-[#98700C] dark:text-[#F0CE70]'
                             : 'bg-[#237A50]/10 text-[#237A50] dark:text-[#75C99A]'
                         }`}
                       >
-                        <Icon size={19} />
+                        <Icon size={21} />
                       </div>
 
-                      {/* Label + Number */}
                       <div>
-                        <p className="text-xs font-medium text-[#59675D] dark:text-[#B5C1B7] sm:text-sm">
+                        <p className="text-sm font-medium text-[#59675D] dark:text-[#B5C1B7]">
                           {item.label}
                         </p>
 
@@ -191,15 +190,14 @@ export default function Stats() {
                       </div>
                     </div>
 
-                    {/* Activity Icon */}
                     <div
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
+                      className={`flex h-9 w-9 items-center justify-center rounded-full ${
                         isYellow
-                          ? 'bg-[#EABF45]/15 text-[#98700C] dark:text-[#F0CE70]'
+                          ? 'bg-[#EABF45]/20 text-[#98700C] dark:text-[#F0CE70]'
                           : 'bg-[#237A50]/10 text-[#237A50] dark:text-[#75C99A]'
                       }`}
                     >
-                      <FiActivity size={16} />
+                      <FiArrowUpRight size={18} />
                     </div>
                   </motion.div>
                 )
@@ -208,34 +206,143 @@ export default function Stats() {
             </div>
           </div>
 
-          {/* Right: Statistics Image */}
+          {/* RIGHT: Custom Inventory Illustration */}
           <motion.div
             initial={
               shouldReduceMotion
                 ? false
-                : { opacity: 0, scale: 0.96 }
+                : { opacity: 0, y: 20 }
             }
             animate={
               isVisible && !shouldReduceMotion
-                ? { opacity: 1, scale: 1 }
+                ? { opacity: 1, y: 0 }
                 : undefined
             }
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="relative h-full min-h-[360px]"
+            className="relative w-full"
           >
-            <div className="relative h-full min-h-[360px] overflow-hidden rounded-3xl border border-[#D9E1D9] bg-white p-3 shadow-[0_12px_40px_rgba(23,37,29,0.08)] dark:border-[#39483E] dark:bg-[#222D26] dark:shadow-none sm:p-5">
 
-              <Image
-                src="/stats.png"
-                alt="Inventory statistics and analytics graph"
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-contain p-3 sm:p-5"
-              />
+            <div className="relative overflow-hidden rounded-[28px] border border-[#D5E5D8] bg-[#EAF3EB] p-6 dark:border-[#39483E] dark:bg-[#202D24] sm:p-9">
 
+              {/* Decorative Background */}
+              <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#B9DCC1]/40 blur-3xl dark:bg-[#315B3E]/30" />
+
+              <div className="absolute -bottom-16 -left-12 h-48 w-48 rounded-full bg-[#EABF45]/15 blur-3xl" />
+
+              <div className="relative z-10">
+
+                {/* Header */}
+                <div className="mb-8 flex items-center justify-between gap-3">
+
+                  <div>
+                    <p className="text-xs font-bold tracking-widest text-[#237A50] dark:text-[#75C99A]">
+                      INVENTORY MANAGEMENT
+                    </p>
+
+                    <h3 className="mt-2 text-xl font-bold text-[#17251D] dark:text-[#F1F5F0] sm:text-2xl">
+                      Everything organized.
+                    </h3>
+                  </div>
+
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-[#237A50] shadow-sm dark:bg-[#304536] dark:text-[#75C99A]">
+                    <FiLayers size={23} />
+                  </div>
+
+                </div>
+
+                {/* Main Inventory Illustration */}
+                <div className="rounded-2xl border border-[#D6E5D9] bg-[#F8FCF8]/90 p-5 dark:border-[#39483E] dark:bg-[#29372D]/90 sm:p-7">
+
+                  <div className="mb-6 flex items-center justify-between">
+
+                    <div>
+                      <p className="text-xs font-semibold tracking-wide text-[#718075] dark:text-[#A9B9AC]">
+                        INVENTORY SPACE
+                      </p>
+                      <p className="mt-1 text-lg font-bold text-[#17251D] dark:text-[#F1F5F0]">
+                        Product storage
+                      </p>
+                    </div>
+
+                    <div className="rounded-full bg-[#DDF0E1] px-3 py-1.5 text-xs font-bold text-[#237A50] dark:bg-[#34523B] dark:text-[#A5DBB2]">
+                      Organized
+                    </div>
+
+                  </div>
+
+                  {/* Shelves */}
+                  <div className="space-y-4">
+
+                    {[0, 1, 2].map((row) => (
+                      <div
+                        key={row}
+                        className="relative flex h-[76px] items-end justify-center gap-3 border-b-[5px] border-[#B9CDBD] pb-2 dark:border-[#536B58]"
+                      >
+                        {[0, 1, 2, 3, 4].map((box) => (
+                          <div
+                            key={box}
+                            className={`relative flex h-12 flex-1 max-w-[64px] items-center justify-center rounded-t-lg border ${
+                              (row + box) % 3 === 0
+                                ? 'border-[#E4C875] bg-[#F6E6B3] text-[#98700C] dark:border-[#8D783E] dark:bg-[#51462B] dark:text-[#F0CE70]'
+                                : (row + box) % 3 === 1
+                                  ? 'border-[#A9CFB1] bg-[#D8EBDD] text-[#237A50] dark:border-[#496F50] dark:bg-[#304C37] dark:text-[#A5DBB2]'
+                                  : 'border-[#C8D5C9] bg-[#E6EDE6] text-[#59715F] dark:border-[#536B58] dark:bg-[#344238] dark:text-[#B5C1B7]'
+                            }`}
+                          >
+                            <FiPackage size={21} />
+                          </div>
+                        ))}
+                      </div>
+                    ))}
+
+                  </div>
+
+                  {/* Bottom Label */}
+                  <div className="mt-6 flex items-center justify-between gap-3">
+
+                    <div className="flex items-center gap-2">
+                      <FiBox className="text-[#237A50] dark:text-[#75C99A]" />
+                      <span className="text-xs font-semibold text-[#59675D] dark:text-[#B5C1B7]">
+                        Product organization
+                      </span>
+                    </div>
+
+                    <FiCheckCircle
+                      className="text-[#237A50] dark:text-[#75C99A]"
+                      size={19}
+                    />
+
+                  </div>
+
+                </div>
+
+                {/* Bottom Feature Cards */}
+                <div className="mt-5 grid grid-cols-2 gap-4">
+
+                  <div className="rounded-2xl border border-[#D5E5D8] bg-white/75 p-4 dark:border-[#39483E] dark:bg-[#29372D]">
+                    <FiPackage className="mb-3 text-[#237A50] dark:text-[#75C99A]" size={21} />
+                    <p className="text-xs text-[#718075] dark:text-[#A9B9AC]">
+                      Product tracking
+                    </p>
+                    <p className="mt-1 text-sm font-bold text-[#17251D] dark:text-[#F1F5F0]">
+                      Simplified
+                    </p>
+                  </div>
+
+                  <div className="rounded-2xl border border-[#E9DDAF] bg-[#FFFAEC]/90 p-4 dark:border-[#665A35] dark:bg-[#302C20]">
+                    <FiShoppingCart className="mb-3 text-[#98700C] dark:text-[#F0CE70]" size={21} />
+                    <p className="text-xs text-[#8C7950] dark:text-[#C8B77E]">
+                      Order management
+                    </p>
+                    <p className="mt-1 text-sm font-bold text-[#17251D] dark:text-[#F1F5F0]">
+                      Organized
+                    </p>
+                  </div>
+
+                </div>
+
+              </div>
             </div>
-
-            <div className="absolute -bottom-5 -right-5 -z-10 h-32 w-32 rounded-full bg-[#EABF45]/20 blur-2xl" />
           </motion.div>
 
         </div>
